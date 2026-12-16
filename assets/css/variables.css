@@ -1,0 +1,22 @@
+/*
+ * CSS Variables
+ * Color palette and design tokens
+ */
+
+:root {
+  /* ===== Colors ===== */
+  --color-primary: #1032CF;
+  --color-dark: #141414;
+  --color-light: #F7F7F2;
+  --color-accent: #BF551B;
+  --color-success: #71D618;
+  --color-gray: #808080;
+
+  /* ===== Color Aliases ===== */
+  --color-text: var(--color-dark);
+  --color-background: var(--color-light);
+  --color-link: var(--color-primary);
+  --color-link-hover: var(--color-accent);
+  --color-border: var(--color-gray);
+  --color-muted: var(--color-gray);
+}

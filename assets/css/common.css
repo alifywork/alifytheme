@@ -1,0 +1,31 @@
+/*
+ * Common Stylesheet
+ * Imports variables and fonts
+ */
+
+/* ===== Variables ===== */
+@import url("variables.css");
+
+/* ===== Fonts ===== */
+@import url("font.css");
+
+/* ===== Base ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Unbounded", sans-serif;
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
