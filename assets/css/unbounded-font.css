@@ -1,0 +1,76 @@
+/*
+ * Unbounded Font
+ * Designed by NaN, Luke Prowse, Jean-Baptiste Morizot, Fátima Lázaro, Florian Runge
+ * Licensed under SIL Open Font License 1.1
+ * Source: https://github.com/w3f/unbounded
+ */
+
+/* ===== Extra Light (200) ===== */
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("../font/Unbounded-ExtraLight.woff2") format("woff2"),
+       url("../font/Unbounded-ExtraLight.woff") format("woff");
+}
+
+/* ===== Light (300) ===== */
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../font/Unbounded-Light.woff2") format("woff2"),
+       url("../font/Unbounded-Light.woff") format("woff");
+}
+
+/* ===== Regular (400) ===== */
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../font/Unbounded-Regular.woff2") format("woff2"),
+       url("../font/Unbounded-Regular.woff") format("woff");
+}
+
+/* ===== Medium (500) ===== */
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../font/Unbounded-Medium.woff2") format("woff2"),
+       url("../font/Unbounded-Medium.woff") format("woff");
+}
+
+/* ===== Bold (700) ===== */
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../font/Unbounded-Bold.woff2") format("woff2"),
+       url("../font/Unbounded-Bold.woff") format("woff");
+}
+
+/* ===== Black (900) ===== */
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../font/Unbounded-Black.woff2") format("woff2"),
+       url("../font/Unbounded-Black.woff") format("woff");
+}
+
+/* ===== Variable Font ===== */
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../font/Unbounded-Variable.woff2") format("woff2"),
+       url("../font/Unbounded-Variable.woff") format("woff");
+}
