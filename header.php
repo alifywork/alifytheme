@@ -50,16 +50,7 @@
 					<span class="screen-reader-text"><?php esc_html_e('Menu', 'alifytheme'); ?></span>
 					<span class="menu-icon"></span>
 				</button>
-				<?php
-				wp_nav_menu(
-					array(
-						'theme_location' => 'primary',
-						'menu_id'        => 'primary-menu',
-						'container'      => false,
-						'menu_class'     => 'nav-menu',
-					)
-				);
-				?>
+				<?php alifytheme_primary_menu(); ?>
 			</nav>
 		</div>
 	</header>

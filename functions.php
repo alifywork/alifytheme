@@ -2,6 +2,8 @@
 /**
  * Theme functions and definitions
  *
+ * This file is the main loader. Each functionality has its own file in inc/.
+ *
  * @package AlifyTheme
  */
 
@@ -10,30 +12,22 @@ if (!defined('_S_VERSION')) {
 }
 
 /**
- * Theme setup
+ * Theme Setup
  */
 function alifytheme_setup() {
 	// Make theme available for translation
 	load_theme_textdomain('alifytheme', get_template_directory() . '/languages');
 
-	// Add default posts and comments RSS feed links to head
+	// RSS feed links
 	add_theme_support('automatic-feed-links');
 
-	// Let WordPress manage the document title
+	// Document title
 	add_theme_support('title-tag');
 
-	// Enable support for Post Thumbnails on posts and pages
+	// Post thumbnails
 	add_theme_support('post-thumbnails');
 
-	// Register navigation menus
-	register_nav_menus(
-		array(
-			'primary'   => esc_html__('Primary Menu', 'alifytheme'),
-			'footer'    => esc_html__('Footer Menu', 'alifytheme'),
-		)
-	);
-
-	// Switch default core markup to output valid HTML5
+	// HTML5 support
 	add_theme_support(
 		'html5',
 		array(
@@ -47,7 +41,7 @@ function alifytheme_setup() {
 		)
 	);
 
-	// Add support for core custom logo
+	// Custom logo
 	add_theme_support(
 		'custom-logo',
 		array(
@@ -58,91 +52,45 @@ function alifytheme_setup() {
 		)
 	);
 
-	// Add support for responsive embeds
+	// Responsive embeds
 	add_theme_support('responsive-embeds');
 
-	// Add support for custom background
+	// Custom background
 	add_theme_support('custom-background');
 
-	// Add support for editor styles
-	add_theme_support('editor-styles');
-
-	// Add support for wide and full alignment
+	// Align wide
 	add_theme_support('align-wide');
+
+	// Content width
+	$GLOBALS['content_width'] = 1200;
 }
 add_action('after_setup_theme', 'alifytheme_setup');
 
 /**
- * Set the content width in pixels
+ * Require theme functionality files
+ *
+ * Each file handles a specific feature:
+ * - enqueue.php          → CSS & JS loading
+ * - menu.php             → Menu registration & Mega Menu walker
+ * - disable-gutenberg.php → Block editor disable
+ * - widgets.php          → Widget area registration
+ * - customizer.php       → Theme Customizer options
+ * - template-tags.php    → Custom template helper functions
+ * - template-functions.php → WordPress enhancement hooks
  */
-function alifytheme_content_width() {
-	$GLOBALS['content_width'] = apply_filters('alifytheme_content_width', 1200);
-}
-add_action('after_setup_theme', 'alifytheme_content_width', 0);
+$alifytheme_includes = array(
+	'/inc/enqueue.php',
+	'/inc/menu.php',
+	'/inc/disable-gutenberg.php',
+	'/inc/widgets.php',
+	'/inc/customizer.php',
+	'/inc/template-tags.php',
+	'/inc/template-functions.php',
+);
 
-/**
- * Register widget areas
- */
-function alifytheme_widgets_init() {
-	register_sidebar(
-		array(
-			'name'          => esc_html__('Sidebar', 'alifytheme'),
-			'id'            => 'sidebar-1',
-			'description'   => esc_html__('Add widgets here.', 'alifytheme'),
-			'before_widget' => '<section id="%1$s" class="widget %2$s">',
-			'after_widget'  => '</section>',
-			'before_title'  => '<h2 class="widget-title">',
-			'after_title'   => '</h2>',
-		)
-	);
-
-	register_sidebar(
-		array(
-			'name'          => esc_html__('Footer Widget Area', 'alifytheme'),
-			'id'            => 'footer-1',
-			'description'   => esc_html__('Add widgets here to appear in the footer.', 'alifytheme'),
-			'before_widget' => '<section id="%1$s" class="widget %2$s">',
-			'after_widget'  => '</section>',
-			'before_title'  => '<h3 class="widget-title">',
-			'after_title'   => '</h3>',
-		)
-	);
-}
-add_action('widgets_init', 'alifytheme_widgets_init');
-
-/**
- * Enqueue scripts and styles
- */
-function alifytheme_scripts() {
-	// CSS
-	wp_enqueue_style('bootstrap', get_template_directory_uri() . '/assets/vendor/bootstrap/css/bootstrap.min.css', array(), '5.3.9');
-	wp_enqueue_style('alifytheme-common', get_template_directory_uri() . '/assets/css/common.css', array(), _S_VERSION);
-	wp_enqueue_style('alifytheme-style', get_stylesheet_uri(), array('alifytheme-common'), _S_VERSION);
-
-	// JavaScript
-	wp_enqueue_script('bootstrap-bundle', get_template_directory_uri() . '/assets/vendor/bootstrap/js/bootstrap.bundle.min.js', array(), '5.3.9', true);
-	wp_enqueue_script('gsap', get_template_directory_uri() . '/assets/vendor/gsap/gsap.min.js', array(), '3.15.1', true);
-	wp_enqueue_script('gsap-scrolltrigger', get_template_directory_uri() . '/assets/vendor/gsap/ScrollTrigger.min.js', array('gsap'), '3.15.1', true);
-	wp_enqueue_script('alifytheme-common', get_template_directory_uri() . '/assets/js/common.js', array(), _S_VERSION, true);
-
-	// Comment reply script
-	if (is_singular() && comments_open() && get_option('thread_comments')) {
-		wp_enqueue_script('comment-reply');
+foreach ($alifytheme_includes as $file) {
+	$filepath = get_template_directory() . $file;
+	if (file_exists($filepath)) {
+		require_once $filepath;
 	}
 }
-add_action('wp_enqueue_scripts', 'alifytheme_scripts');
-
-/**
- * Custom template tags for this theme
- */
-require get_template_directory() . '/inc/template-tags.php';
-
-/**
- * Functions which enhance the theme by hooking into WordPress
- */
-require get_template_directory() . '/inc/template-functions.php';
-
-/**
- * Customizer additions
- */
-require get_template_directory() . '/inc/customizer.php';

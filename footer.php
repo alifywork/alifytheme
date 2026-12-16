@@ -17,18 +17,7 @@
 
 			<div class="site-info">
 				<nav class="footer-navigation">
-					<?php
-					wp_nav_menu(
-						array(
-							'theme_location' => 'footer',
-							'menu_id'        => 'footer-menu',
-							'container'      => false,
-							'menu_class'     => 'footer-menu',
-							'depth'          => 1,
-							'fallback_cb'    => false,
-						)
-					);
-					?>
+					<?php alifytheme_footer_menu(); ?>
 				</nav>
 
 				<p class="copyright">
